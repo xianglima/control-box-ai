@@ -918,7 +918,15 @@ if "pending_ai_updates" in st.session_state:
 # =========================================================
 with st.sidebar:
     st.header("🔑 AI 知識庫設定")
-    api_key = st.text_input("貼上你的 Gemini API Key", type="password", placeholder="AIzaSy...")
+try:
+        default_key = st.secrets.get("GEMINI_API_KEY", "")
+    except Exception:
+        default_key = ""
+    if default_key:
+        api_key = default_key
+        st.success("✅ 已載入雲端 API Key（免輸入即可使用）")
+    else:
+        api_key = st.text_input("貼上你的 Gemini API Key", type="password", placeholder="AIzaSy...")
     st.caption(f"模型：`{MODEL_NAME}`")
     st.divider()
     catalog_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "catalogs")
