@@ -918,7 +918,7 @@ if "pending_ai_updates" in st.session_state:
 # =========================================================
 with st.sidebar:
     st.header("🔑 AI 知識庫設定")
-try:
+    try:
         default_key = st.secrets.get("GEMINI_API_KEY", "")
     except Exception:
         default_key = ""
